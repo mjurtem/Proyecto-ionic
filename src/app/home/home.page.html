@@ -49,25 +49,46 @@
   Añadir coche
 </ion-button>
 
-  <ion-grid>
-    <ion-row>
-      <ion-col *ngFor="let coche of catalogo" size="6" size-md="4">
-        <!-- 
-          Directiva *ngFor: este es el bucle. 
-          - Por cada objeto 'coche' que haya en el array 'catalogo'...
-          - ...Angular creará una instancia de nuestro componente <app-car-item>.
-        -->
-        <app-car-item
-          [coche]="coche">
-          <!-- Property Binding: le pasamos el objeto 'coche' actual al @Input del componente hijo -->
-        </app-car-item>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+<!-- SECCIÓN DE CARGA (SKELETON) -->
+  <!-- Este bloque solo se muestra mientras 'cargando' es true -->
+  <div *ngIf="cargando">
+    <ion-list>
+      <!-- Repetimos la estructura del esqueleto 3 veces -->
+      <ion-item *ngFor="let i of [1, 2, 3]">
+        <ion-checkbox slot="start" disabled="true"></ion-checkbox>
+        <ion-label>
+          <h3>
+            <!-- El skeleton-text reemplaza al título real -->
+            <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+          </h3>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
 
-  <!-- Directiva *ngIf: este div solo existirá en el DOM si la condición es verdadera -->
-  <div *ngIf="catalogo.length === 0" class="mensaje-vacio">
-    <p>¡Enhorabuena!</p>
-    <p>No tienes coches en el catálogo.</p>
+  <!-- SECCIÓN DE CONTENIDO REAL -->
+  <!-- Este bloque se muestra cuando la carga ha terminado -->
+  <div *ngIf="!cargando">
+    <!-- Directiva *ngIf: este div solo existirá en el DOM si la condición es verdadera -->
+    <div *ngIf="catalogo.length === 0" class="mensaje-vacio">
+      <p>¡Enhorabuena!</p>
+      <p>No tienes coches en el catálogo.</p>
+    </div>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col *ngFor="let coche of catalogo" size="6" size-md="4">
+          <!-- 
+            Directiva *ngFor: este es el bucle. 
+            - Por cada objeto 'coche' que haya en el array 'catalogo'...
+            - ...Angular creará una instancia de nuestro componente <app-car-item>.
+          -->
+          <app-car-item
+            [coche]="coche">
+            <!-- Property Binding: le pasamos el objeto 'coche' actual al @Input del componente hijo -->
+          </app-car-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
   </div>
 </ion-content>

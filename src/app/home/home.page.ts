@@ -1,11 +1,12 @@
 // Imports básicos de Angular y Ionic
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef  } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonToggle, IonButton, 
-  IonButtons, IonIcon, IonGrid, IonRow, IonCol, IonCheckbox, IonSkeletonText } from '@ionic/angular';
+  IonButtons, IonIcon, IonGrid, IonRow, IonCol, IonCheckbox, IonSkeletonText, IonLabel } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
 import { FormsModule } from '@angular/forms';
+import { DetalleModalComponent } from '../components/detalle-modal/detalle-modal.component';
 
 
 // Imports de nuestra aplicación
@@ -35,7 +36,7 @@ import { ToastController, AlertController, ModalController } from '@ionic/angula
     AppHeaderComponent,
     IonGrid, IonRow, IonCol, RouterLink, IonButtons, IonIcon,
     FormsModule, IonList, IonItem, IonButton, IonInput,IonToggle,
-    IonCheckbox, IonSkeletonText
+    IonCheckbox, IonSkeletonText, IonLabel
   ]
 })
 export class HomePage 
@@ -57,7 +58,7 @@ export class HomePage
     imagen: "" 
   };
 
-  constructor(private toastController: ToastController) 
+  constructor(private toastController: ToastController, private modalController: ModalController, private cdr: ChangeDetectorRef) 
   {
     addIcons({ settingsOutline });
 
@@ -70,6 +71,7 @@ export class HomePage
         { id: 5, marca: 'Audi', modelo: 'A4', anno: 2017, km: 60000, itv: false, seguro: false, disponible: true, precio: 25000, imagen: "https://picsum.photos/400/300?random=5" }
       ];
       this.cargando = false; // Cambiamos el estado a "cargado"
+      this.cdr.detectChanges();
     }, 2000);
   }
 
@@ -102,11 +104,32 @@ export class HomePage
   {
     const toast = await this.toastController.create({
       message: 'Nuevo coche agregado exitosamente.',
-      duration: 3000, // Se cierra solo a los 2 segundos
+      duration: 3000, // Se cierra solo a los 3 segundos
       position: 'bottom', // 'top', 'middle', 'bottom'
       color: 'success',   // Color del tema (opcional)
       buttons: ['OK']     // Botón de cierre opcional
     });
     await toast.present();
+  }
+
+  async abrirModal() 
+  {
+    const modal = await this.modalController.create
+    ({
+      component: DetalleModalComponent,
+      // Pasamos datos al modal
+      componentProps: {
+        mensaje: 'Este mensaje viene de la Home'
+      }
+    });
+
+    await modal.present();
+
+    // Esperamos a que se cierre para leer la respuesta
+    const { data, role } = await modal.onDidDismiss();
+
+    if (role === 'confirm') {
+      console.log('Modal cerrado. Datos recibidos:', data);
+    }
   }
 }
