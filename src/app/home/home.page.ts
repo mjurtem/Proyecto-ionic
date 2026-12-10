@@ -1,7 +1,7 @@
 // Imports básicos de Angular y Ionic
 import { Component, ChangeDetectorRef  } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonToggle, IonButton, 
-  IonButtons, IonIcon, IonGrid, IonRow, IonCol, IonCheckbox, IonSkeletonText, IonLabel } from '@ionic/angular';
+  IonButtons, IonIcon, IonGrid, IonRow, IonCol, IonCheckbox, IonSkeletonText, IonLabel, IonCard } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
@@ -36,7 +36,7 @@ import { ToastController, AlertController, ModalController } from '@ionic/angula
     AppHeaderComponent,
     IonGrid, IonRow, IonCol, RouterLink, IonButtons, IonIcon,
     FormsModule, IonList, IonItem, IonButton, IonInput,IonToggle,
-    IonCheckbox, IonSkeletonText, IonLabel
+    IonCheckbox, IonSkeletonText, IonLabel, IonCard
   ]
 })
 export class HomePage 

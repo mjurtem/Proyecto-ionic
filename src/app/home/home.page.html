@@ -49,22 +49,32 @@
   Añadir coche
 </ion-button>
 
-<!-- SECCIÓN DE CARGA (SKELETON) -->
-  <!-- Este bloque solo se muestra mientras 'cargando' es true -->
-  <div *ngIf="cargando">
-    <ion-list>
-      <!-- Repetimos la estructura del esqueleto 3 veces -->
-      <ion-item *ngFor="let i of [1, 2, 3]">
-        <ion-checkbox slot="start" disabled="true"></ion-checkbox>
-        <ion-label>
-          <h3>
-            <!-- El skeleton-text reemplaza al título real -->
+<!-- SECCIÓN DE CARGA (SKELETON con forma de tarjeta) -->
+<ion-grid *ngIf="cargando">
+  <ion-row>
+    <!-- Mismas columnas que las tarjetas reales -->
+    <ion-col *ngFor="let i of [1, 2, 3, 4, 5, 6]" size="6" size-md="4">
+      <ion-card>
+        <!-- Hueco de la imagen -->
+        <ion-skeleton-text [animated]="true" class="skeleton-imagen"></ion-skeleton-text>
+
+        <ion-item lines="none">
+          <ion-label>
+            <!-- Título: marca, modelo, año y precio -->
             <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
-          </h3>
-        </ion-label>
-      </ion-item>
-    </ion-list>
-  </div>
+          </ion-label>
+        </ion-item>
+
+        <!-- Botones Ver / Editar / Eliminar -->
+        <div class="skeleton-botones">
+          <ion-skeleton-text [animated]="true" class="skeleton-boton"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton-boton"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton-boton"></ion-skeleton-text>
+        </div>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>
 
   <!-- SECCIÓN DE CONTENIDO REAL -->
   <!-- Este bloque se muestra cuando la carga ha terminado -->
