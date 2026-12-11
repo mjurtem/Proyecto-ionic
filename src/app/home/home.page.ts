@@ -4,7 +4,7 @@ import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput
   IonButtons, IonIcon, IonGrid, IonRow, IonCol, IonCheckbox, IonSkeletonText, IonLabel, IonCard } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { addIcons } from 'ionicons';
-import { settingsOutline } from 'ionicons/icons';
+import { settingsOutline, addCircleOutline } from 'ionicons/icons';
 import { FormsModule } from '@angular/forms';
 import { DetalleModalComponent } from '../components/detalle-modal/detalle-modal.component';
 
@@ -17,6 +17,7 @@ import { AppHeaderComponent } from '../components/app-header/app-header.componen
 
 // 1. Importamos los controladores desde 'standalone'
 import { ToastController, AlertController, ModalController } from '@ionic/angular';
+import { AgregarCocheModalComponent } from '../components/agregar-coche-modal/agregar-coche-modal.component';
 // Importamos el componente del modal (lo crearemos más adelante)
 //import { DetalleModalComponent } from '../components/detalle-modal/detalle-modal.component';
 
@@ -60,7 +61,7 @@ export class HomePage
 
   constructor(private toastController: ToastController, private modalController: ModalController, private cdr: ChangeDetectorRef) 
   {
-    addIcons({ settingsOutline });
+    addIcons({ settingsOutline, addCircleOutline });
 
     setTimeout(() => {
       this.catalogo = [
@@ -117,6 +118,27 @@ export class HomePage
     const modal = await this.modalController.create
     ({
       component: DetalleModalComponent,
+      // Pasamos datos al modal
+      componentProps: {
+        mensaje: 'Este mensaje viene de la Home'
+      }
+    });
+
+    await modal.present();
+
+    // Esperamos a que se cierre para leer la respuesta
+    const { data, role } = await modal.onDidDismiss();
+
+    if (role === 'confirm') {
+      console.log('Modal cerrado. Datos recibidos:', data);
+    }
+  }
+
+  async abrirFormulario() 
+  {
+    const modal = await this.modalController.create
+    ({
+      component: AgregarCocheModalComponent,
       // Pasamos datos al modal
       componentProps: {
         mensaje: 'Este mensaje viene de la Home'
